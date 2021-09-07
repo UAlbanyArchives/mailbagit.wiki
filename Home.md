@@ -1,1 +1,1 @@
-Welcome to the mailbag wiki!
+Welcome to the **Mailbag Wiki!**
