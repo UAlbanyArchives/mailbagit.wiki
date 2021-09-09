@@ -1,4 +1,3 @@
-# Application Workflow
 This is intended as a high-level description of the application's intended workflow, i.e. what the application does, in sequence.
 
 Within this document, "mail source" is a term meaning any type of directory structure, file, or other thing that contains or represents an email mailbox to be processed and bagged.
