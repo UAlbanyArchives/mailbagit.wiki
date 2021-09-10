@@ -3,7 +3,7 @@ This is intended as a high-level description of the application's intended workf
 Within this document, "mail source" is a term meaning any type of directory structure, file, or other thing that contains or represents an email mailbox to be processed and bagged.
 
 ## Argument processing:
-Mailbag will essentially take all arguments that bagit takes, plus mailbag specific arguments.  In order to reduce work, we plan to re-use the argparse.ArgumentParser configured in bagit-python.
+Mailbag will essentially take all arguments that bagit takes, plus mailbag specific arguments.  In order to reduce work, we plan to re-use the argparse. ArgumentParser configured in bagit-python.
 
 The application will import bagit as a module, and then call bagit._make_parser. It will then add an argument group with all the mailbag-specific variables.  Note that since mailbag will not be bagging in-place, the directory argument from bagit will be "where you want the processed bag directory" and a new mailbag-specific argument will point at the mail source.
 
