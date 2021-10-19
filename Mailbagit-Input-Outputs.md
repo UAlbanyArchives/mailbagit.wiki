@@ -2,17 +2,20 @@
 
 **Command**
 
-mailbagit path/to/account.mbox -i mbox -d eml pdf
+`mailbagit path/to/account.mbox -i mbox -d eml pdf`
 
 **Input**
 
+```
 path/to/account.mbox
 path/to/otherFile.docx
+```
 
 _ignores all files without .mbox extension (not case sensitive)_
 
 **Output**
 
+```
 path/to/account/bagit.txt
 path/to/account/bagit.txt
 path/to/account/mailbag.csv
@@ -23,7 +26,7 @@ path/to/account/data/eml/Inbox/message2.eml
 path/to/account/data/pdf/Inbox/message1.pdf
 path/to/account/data/eml/Inbox/message2.eml
 path/to/otherFile.docx
-
+```
 
 ## Message-level files (eml, msg)
 
