@@ -47,7 +47,7 @@ path/to/parentDirectory/Trash/spam.eml
 path/to/parentDirectory/otherFile.docx
 ```
 
-_ignores all files without .eml extension (not case sensitive)_
+_ignores all files without .eml extension (not case sensitive) and directories that do not contain .eml files_
 
 **Output**
 
@@ -70,6 +70,19 @@ parentDirectory/allfacstaff/data/pdf/Inbox/Listservs/Code4Lib/message1.pdf
 parentDirectory/allfacstaff/data/pdf/Inbox/Listservs/Code4Lib/message2.pdf
 parentDirectory/allfacstaff/data/pdf/Trash/spam.eml
 ```
+
+**Problem: What to do if a directory contains both .eml and other files?**
+
+```
+path/to/parentDirectory/Inbox/message1.eml
+path/to/parentDirectory/Inbox/message2.eml
+**path/to/parentDirectory/Inbox/otherFile.docx**
+path/to/parentDirectory/Inbox/Listservs/message1.eml
+path/to/parentDirectory/Inbox/Listservs/message2.eml
+path/to/parentDirectory/Inbox/Listservs/Code4Lib/message1.eml
+path/to/parentDirectory/Inbox/Listservs/Code4Lib/message2.eml
+path/to/parentDirectory/Trash/spam.eml
+
 
 ## IMAP
 
