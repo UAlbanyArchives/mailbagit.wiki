@@ -71,7 +71,7 @@ parentDirectory/data/pdf/Inbox/Listservs/Code4Lib/message2.pdf
 parentDirectory/data/pdf/Trash/spam.eml
 ```
 
-## imap
+## IMAP
 
 **Command**
 
