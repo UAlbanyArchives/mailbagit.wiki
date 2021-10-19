@@ -32,7 +32,7 @@ path/to/otherFile.docx
 
 **Command**
 
-`mailbagit path/to/parent/directory/Inbox -i eml -d pdf`
+`mailbagit path/to/parentDirectory -i eml -d pdf`
 
 **Input**
 
@@ -43,6 +43,7 @@ path/to/parentDirectory/Inbox/Listservs/message1.eml
 path/to/parentDirectory/Inbox/Listservs/message2.eml
 path/to/parentDirectory/Inbox/Listservs/Code4Lib/message1.eml
 path/to/parentDirectory/Inbox/Listservs/Code4Lib/message2.eml
+path/to/parentDirectory/Trash/spam.eml
 path/to/parentDirectory/otherFile.docx
 ```
 
@@ -60,12 +61,14 @@ parentDirectory/data/eml/Inbox/Listservs/message1.eml
 parentDirectory/data/eml/Inbox/Listservs/message2.eml
 parentDirectory/data/eml/Inbox/Listservs/Code4Lib/message1.eml
 parentDirectory/data/eml/Inbox/Listservs/Code4Lib/message2.eml
+parentDirectory/data/eml/Trash/spam.eml
 parentDirectory/data/pdf/Inbox/message1.pdf
 parentDirectory/data/pdf/Inbox/message2.pdf
 parentDirectory/data/pdf/Inbox/Listservs/message1.pdf
 parentDirectory/data/pdf/Inbox/Listservs/message2.pdf
 parentDirectory/data/pdf/Inbox/Listservs/Code4Lib/message1.pdf
 parentDirectory/data/pdf/Inbox/Listservs/Code4Lib/message2.pdf
+parentDirectory/data/pdf/Trash/spam.eml
 ```
 
 ## imap
