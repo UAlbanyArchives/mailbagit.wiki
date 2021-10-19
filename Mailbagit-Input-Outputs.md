@@ -9,6 +9,8 @@ mailbagit path/to/account.mbox -i mbox -d eml pdf
 path/to/account.mbox
 path/to/otherFile.docx
 
+_ignores all files without .mbox extension (not case sensitive)_
+
 **Output**
 
 path/to/account/bagit.txt
@@ -22,7 +24,6 @@ path/to/account/data/pdf/Inbox/message1.pdf
 path/to/account/data/eml/Inbox/message2.eml
 path/to/otherFile.docx
 
-_ignores all files without .mbox extension (not case sensitive)_
 
 ## Message-level files (eml, msg)
 
@@ -39,6 +40,8 @@ path/to/parentDirectory/Inbox/Listservs/message2.eml
 path/to/parentDirectory/Inbox/Listservs/Code4Lib/message1.eml
 path/to/parentDirectory/Inbox/Listservs/Code4Lib/message2.eml
 path/to/parentDirectory/otherFile.docx
+
+_ignores all files without .eml extension (not case sensitive)_
 
 **Output**
 
@@ -60,7 +63,19 @@ parentDirectory/data/pdf/Inbox/Listservs/Code4Lib/message2.pdf
 
 ## imap
 
-**input directory arg**
-path/to/output
+**Command**
+
+mailbagit path/to/output -i imap -d mbox pdf -- imap_host imap.gmail.com --imap_user sample@gmail.com --imap_password password
 
 **Output**
+
+path/to/output/???/bagit.txt
+path/to/output/???/mailbag.csv
+...
+path/to/output/???/data/mbox/???.mbox
+path/to/output/???/data/pdf/Inbox/message1.pdf
+path/to/output/???/data/pdf/Inbox/message2.pdf
+path/to/output/???/data/pdf/Inbox/Listservs/message1.pdf
+path/to/output/???/data/pdf/Inbox/Listservs/message2.pdf
+path/to/output/???/data/pdf/Inbox/Listservs/Code4Lib/message1.pdf
+path/to/output/???/data/pdf/Inbox/Listservs/Code4Lib/message2.pdf
