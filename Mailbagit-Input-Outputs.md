@@ -32,10 +32,11 @@ path/to/otherFile.docx
 
 **Command**
 
-mailbagit path/to/parent/directory/Inbox -i eml -d pdf
+`mailbagit path/to/parent/directory/Inbox -i eml -d pdf`
 
 **Input**
 
+```
 path/to/parentDirectory/Inbox/message1.eml
 path/to/parentDirectory/Inbox/message2.eml
 path/to/parentDirectory/Inbox/Listservs/message1.eml
@@ -43,11 +44,13 @@ path/to/parentDirectory/Inbox/Listservs/message2.eml
 path/to/parentDirectory/Inbox/Listservs/Code4Lib/message1.eml
 path/to/parentDirectory/Inbox/Listservs/Code4Lib/message2.eml
 path/to/parentDirectory/otherFile.docx
+```
 
 _ignores all files without .eml extension (not case sensitive)_
 
 **Output**
 
+```
 parentDirectory/bagit.txt
 parentDirectory/mailbag.csv
 ...
@@ -63,15 +66,17 @@ parentDirectory/data/pdf/Inbox/Listservs/message1.pdf
 parentDirectory/data/pdf/Inbox/Listservs/message2.pdf
 parentDirectory/data/pdf/Inbox/Listservs/Code4Lib/message1.pdf
 parentDirectory/data/pdf/Inbox/Listservs/Code4Lib/message2.pdf
+```
 
 ## imap
 
 **Command**
 
-mailbagit path/to/output -i imap -d mbox pdf -- imap_host imap.gmail.com --imap_user sample@gmail.com --imap_password password
+`mailbagit path/to/output -i imap -d mbox pdf -- imap_host imap.gmail.com --imap_user sample@gmail.com --imap_password password`
 
 **Output**
 
+```
 path/to/output/???/bagit.txt
 path/to/output/???/mailbag.csv
 ...
@@ -82,3 +87,4 @@ path/to/output/???/data/pdf/Inbox/Listservs/message1.pdf
 path/to/output/???/data/pdf/Inbox/Listservs/message2.pdf
 path/to/output/???/data/pdf/Inbox/Listservs/Code4Lib/message1.pdf
 path/to/output/???/data/pdf/Inbox/Listservs/Code4Lib/message2.pdf
+```
