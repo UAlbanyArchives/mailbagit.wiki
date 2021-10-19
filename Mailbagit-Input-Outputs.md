@@ -74,15 +74,15 @@ parentDirectory/allfacstaff/data/pdf/Trash/spam.eml
 **Problem: What to do if a directory contains both .eml and other files?**
 
 ```
-path/to/parentDirectory/Inbox/message1.eml
-path/to/parentDirectory/Inbox/message2.eml
-**path/to/parentDirectory/Inbox/otherFile.docx**
-path/to/parentDirectory/Inbox/Listservs/message1.eml
-path/to/parentDirectory/Inbox/Listservs/message2.eml
-path/to/parentDirectory/Inbox/Listservs/Code4Lib/message1.eml
-path/to/parentDirectory/Inbox/Listservs/Code4Lib/message2.eml
-path/to/parentDirectory/Trash/spam.eml
-
+    path/to/parentDirectory/Inbox/message1.eml
+    path/to/parentDirectory/Inbox/message2.eml
+--> path/to/parentDirectory/Inbox/otherFile.docx
+    path/to/parentDirectory/Inbox/Listservs/message1.eml
+    path/to/parentDirectory/Inbox/Listservs/message2.eml
+    path/to/parentDirectory/Inbox/Listservs/Code4Lib/message1.eml
+    path/to/parentDirectory/Inbox/Listservs/Code4Lib/message2.eml
+    path/to/parentDirectory/Trash/spam.eml
+```
 
 ## IMAP
 
