@@ -96,7 +96,7 @@ parentDirectory/allfacstaff/data/pdf/Trash/spam.eml
 path/to/output/allfacstaff/bagit.txt
 path/to/output/allfacstaff/mailbag.csv
 ...
-path/to/output/allfacstaff/data/mbox/???.mbox
+path/to/output/allfacstaff/data/mbox/allfacstaff.mbox
 path/to/output/allfacstaff/data/pdf/Inbox/message1.pdf
 path/to/output/allfacstaff/data/pdf/Inbox/message2.pdf
 path/to/output/allfacstaff/data/pdf/Inbox/Listservs/message1.pdf
