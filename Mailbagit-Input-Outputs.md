@@ -24,7 +24,7 @@ path/to/allfacstaff/data/mbox/account.mbox
 path/to/allfacstaff/data/eml/Inbox/message1.eml
 path/to/allfacstaff/data/eml/Inbox/message2.eml
 path/to/allfacstaff/data/pdf/Inbox/message1.pdf
-path/to/allfacstaff/data/eml/Inbox/message2.eml
+path/to/allfacstaff/data/pdf/Inbox/message2.eml
 path/to/otherFile.docx
 ```
 
