@@ -8,7 +8,8 @@
 
 ```
 path/to/account/Inbox.mbox
-path/to/account/Trash.docx
+path/to/account/Trash.mbox
+path/to/account/otherFile.docx
 ```
 
 _ignores all files without .mbox extension (not case sensitive)_
