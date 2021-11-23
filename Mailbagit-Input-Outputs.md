@@ -2,13 +2,13 @@
 
 **Command**
 
-`mailbagit path/to/account.mbox --mailbag-name allfacstaff -i mbox -d eml pdf`
+`mailbagit path/to/account --mailbag-name allfacstaff -i mbox -d eml pdf`
 
 **Input**
 
 ```
-path/to/account.mbox
-path/to/otherFile.docx
+path/to/account/Inbox.mbox
+path/to/account/Trash.docx
 ```
 
 _ignores all files without .mbox extension (not case sensitive)_
@@ -16,16 +16,21 @@ _ignores all files without .mbox extension (not case sensitive)_
 **Output**
 
 ```
-path/to/allfacstaff/bagit.txt
-path/to/allfacstaff/bagit.txt
-path/to/allfacstaff/mailbag.csv
+path/to/account/allfacstaff/bagit.txt
+path/to/account/allfacstaff/bagit.txt
+path/to/account/allfacstaff/mailbag.csv
 ...
-path/to/allfacstaff/data/mbox/account.mbox
-path/to/allfacstaff/data/eml/Inbox/message1.eml
-path/to/allfacstaff/data/eml/Inbox/message2.eml
-path/to/allfacstaff/data/pdf/Inbox/message1.pdf
-path/to/allfacstaff/data/pdf/Inbox/message2.eml
-path/to/otherFile.docx
+path/to/account/allfacstaff/data/mbox/Inbox.mbox
+path/to/account/allfacstaff/data/mbox/Trash.mbox
+path/to/account/allfacstaff/data/eml/Inbox/message1.eml
+path/to/account/allfacstaff/data/eml/Inbox/message2.eml
+path/to/account/allfacstaff/data/eml/Trash/message1.eml
+path/to/account/allfacstaff/data/eml/Trash/message2.eml
+path/to/account/allfacstaff/data/pdf/Inbox/message1.pdf
+path/to/account/allfacstaff/data/pdf/Inbox/message2.eml
+path/to/account/allfacstaff/data/pdf/Trash/message1.pdf
+path/to/account/allfacstaff/data/pdf/Trash/message2.eml
+path/to/account/otherFile.docx
 ```
 
 ## Message-level files (eml, msg)
