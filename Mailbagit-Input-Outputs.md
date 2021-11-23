@@ -1,4 +1,38 @@
-## Account-level files (mbox, pst)
+## Account-level files (pst)
+
+**Command**
+
+`mailbagit path/to/account.pst --mailbag-name allfacstaff -i pst -d eml pdf`
+
+**Input**
+
+```
+path/to/account.pst
+path/to/otherFile.docx
+```
+
+_ignores all files without .pst extension (not case sensitive)_
+
+**Output**
+
+```
+path/to/allfacstaff/bagit.txt
+path/to/allfacstaff/bagit.txt
+path/to/allfacstaff/mailbag.csv
+...
+path/to/allfacstaff/data/pst/account.mbox
+path/to/allfacstaff/data/eml/Inbox/message1.eml
+path/to/allfacstaff/data/eml/Inbox/message2.eml
+path/to/allfacstaff/data/eml/Trash/message1.eml
+path/to/allfacstaff/data/eml/Trash/message2.eml
+path/to/allfacstaff/data/pdf/Inbox/message1.pdf
+path/to/allfacstaff/data/pdf/Inbox/message2.pdf
+path/to/allfacstaff/data/pdf/Trash/message1.pdf
+path/to/allfacstaff/data/pdf/Trash/message2.pdf
+path/to/otherFile.docx
+```
+
+## Folder-level files (mbox)
 
 **Command**
 
@@ -28,9 +62,9 @@ path/to/account/allfacstaff/data/eml/Inbox/message2.eml
 path/to/account/allfacstaff/data/eml/Trash/message1.eml
 path/to/account/allfacstaff/data/eml/Trash/message2.eml
 path/to/account/allfacstaff/data/pdf/Inbox/message1.pdf
-path/to/account/allfacstaff/data/pdf/Inbox/message2.eml
+path/to/account/allfacstaff/data/pdf/Inbox/message2.pdf
 path/to/account/allfacstaff/data/pdf/Trash/message1.pdf
-path/to/account/allfacstaff/data/pdf/Trash/message2.eml
+path/to/account/allfacstaff/data/pdf/Trash/message2.pdf
 path/to/account/otherFile.docx
 ```
 
