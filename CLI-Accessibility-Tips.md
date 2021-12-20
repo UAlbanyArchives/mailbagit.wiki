@@ -7,6 +7,7 @@ This was helpful: Harini Sampath, Alice Merrick, and Andrew Macvean, "[Accessibi
 3. Provide a structured man page. They are a pain to use
     * Even if it’s on the web!
     * Maybe a link to a better structured man page at the top could be a low-barrier way to improve the experience?
+    * Consider making "-h" open a browser window?
 4. Don't rely on tables, like for `top`
     * Output to CSV instead (keep this in mind for the reporting tool)
 5. For long text outputs, provide an option to output to a file.
