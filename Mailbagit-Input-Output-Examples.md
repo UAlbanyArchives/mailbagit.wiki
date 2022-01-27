@@ -1,6 +1,6 @@
 ## Mailbag **Input**
 
-mailbagit uses the bagit-python directory **Input**, but accepts both paths to individual files and directories:
+mailbagit uses the bagit-python directory input, but accepts both paths to individual files and directories:
 
 ```
 mailbagit path/to/email ...
@@ -9,25 +9,25 @@ mailbagit path/to/account.msg ...
 mailbagit path/to/account.mbox ...
 ```
 
-[bagit-python](https://github.com/LibraryOfCongress/bagit-python) supports multiple directory **Input** arguments:
+[bagit-python](https://github.com/LibraryOfCongress/bagit-python) supports multiple directory input arguments:
 
 ```
 bagit.py path/to/stuff path/to/more/stuff
 ```
 
 
-Unlike bagit-python, mailbagit will only support one **Input** path argument. If you give it more it will raise an error:
+Unlike bagit-python, mailbagit will only support one input path argument. If you give it more it will raise an error:
 
 ```
 mailbagit path/to/mail.mbox path/to/more.mbox ...
->  2022-01-27 13:39.05 [error    ] Multiple **Input** paths provided. Mailbagit only supports single **Input** paths. You may want to try providing a directory of email or running the command multiple times to create multiple mailbags.
+>  2022-01-27 13:39.05 [error    ] Multiple input paths provided. Mailbagit only supports single **Input** paths. You may want to try providing a directory of email or running the command multiple times to create multiple mailbags.
 ```
 
 ## Message-Path and Original-Filename
 
-A mailbag is not opinionated on if you are packaging a single or multiple email accounts, but it does try to use the **Input**'s directory structure and filenames to extract the folder structure for each message. This is dependant on
+A mailbag is not opinionated on if you are packaging a single or multiple email accounts, but it does try to use the **Input**'s directory structure and filenames to extract the folder structure for each message. This is dependent on
 	* Account-level files (pst)
-		* Uses email account folder structre from within the PST. Does not use directory structure on disk.
+		* Uses email account folder structure from within the PST. Does not use directory structure on disk.
 	* Folder-level files (mbox)
 		* Uses the directory structure on disk as well as the filename of each .mbox file.
 	* Message-level files (eml, msg)
