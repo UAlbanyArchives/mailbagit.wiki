@@ -3,10 +3,11 @@
 mailbagit uses the bagit-python directory input, but accepts both paths to individual files and directories:
 
 ```
-mailbagit path/to/email ...
-mailbagit path/to/account.pst ...
-mailbagit path/to/account.msg ...
-mailbagit path/to/account.mbox ...
+mailbagit path/to/email --mailbag-name email -i eml -d pdf
+mailbagit path/to/account.pst --mailbag-name account -i pst -d eml pdf
+mailbagit path/to/account.msg --mailbag-name account -i msg -d pdf
+mailbagit path/to/account.mbox --mailbag-name account -i mbox -d eml 
+mailbagit path/to/email --mailbag-name email -i mbox -d pdf
 ```
 
 [bagit-python](https://github.com/LibraryOfCongress/bagit-python) supports multiple directory input arguments:
