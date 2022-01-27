@@ -1,11 +1,50 @@
+## Mailbag **Input**
+
+mailbagit uses the bagit-python directory **Input**, but accepts both paths to individual files and directories:
+
+```
+mailbagit path/to/email ...
+mailbagit path/to/account.pst ...
+mailbagit path/to/account.msg ...
+mailbagit path/to/account.mbox ...
+```
+
+[bagit-python](https://github.com/LibraryOfCongress/bagit-python) supports multiple directory **Input** arguments:
+
+```
+bagit.py path/to/stuff path/to/more/stuff
+```
+
+
+Unlike bagit-python, mailbagit will only support one **Input** path argument. If you give it more it will raise an error:
+
+```
+mailbagit path/to/mail.mbox path/to/more.mbox ...
+>  2022-01-27 13:39.05 [error    ] Multiple **Input** paths provided. Mailbagit only supports single **Input** paths. You may want to try providing a directory of email or running the command multiple times to create multiple mailbags.
+```
+
+## Message-Path and Original-Filename
+
+A mailbag is not opinionated on if you are packaging a single or multiple email accounts, but it does try to use the **Input**'s directory structure and filenames to extract the folder structure for each message. This is dependant on
+	* Account-level files (pst)
+		* Uses email account folder structre from within the PST. Does not use directory structure on disk.
+	* Folder-level files (mbox)
+		* Uses the directory structure on disk as well as the filename of each .mbox file.
+	* Message-level files (eml, msg)
+		* Uses the directory structure on disk, but does not use the filename of the source file.
+	
+	
+A mailbag also used an Original-Filename field to document the source file of each message. This field contains the relative path from the payload or data directory of the mailbag.
+
 ## Account-level files (pst)
+
+### Example  1
 
 **Command**
 
-`mailbagit path/to/account.pst --mailbag-name allfacstaff -i pst -d eml pdf`
+mailbagit path/to/account.pst -m allfacstaff -i pst -d eml pdf
 
 **Input**
-
 ```
 path/to/account.pst
 path/to/otherFile.docx
@@ -13,6 +52,21 @@ path/to/otherFile.docx
 
 _ignores all files without .pst extension (not case sensitive)_
 
+**Metadata Examples**
+
+message1
+	Original-Filename: account.pst
+	Message-Path: Top of Outlook data file/Inbox
+message2
+	Original-Filename: account.pst
+	Message-Path: Top of Outlook data file/Inbox
+message3
+	Original-Filename: account.pst
+	Message-Path: Top of Outlook data file/Trash
+message4
+	Original-Filename: account.pst
+	Message-Path: Top of Outlook data file/Trash
+	
 **Output**
 
 ```
@@ -20,62 +74,244 @@ path/to/allfacstaff/bagit.txt
 path/to/allfacstaff/bagit.txt
 path/to/allfacstaff/mailbag.csv
 ...
-path/to/allfacstaff/data/pst/account.mbox
-path/to/allfacstaff/data/eml/Inbox/message1.eml
-path/to/allfacstaff/data/eml/Inbox/message2.eml
-path/to/allfacstaff/data/eml/Trash/message1.eml
-path/to/allfacstaff/data/eml/Trash/message2.eml
-path/to/allfacstaff/data/pdf/Inbox/message1.pdf
-path/to/allfacstaff/data/pdf/Inbox/message2.pdf
-path/to/allfacstaff/data/pdf/Trash/message1.pdf
-path/to/allfacstaff/data/pdf/Trash/message2.pdf
+path/to/allfacstaff/data/pst/account.pst
+path/to/allfacstaff/data/eml/Inbox/1.eml
+path/to/allfacstaff/data/eml/Inbox/2.eml
+path/to/allfacstaff/data/eml/Trash/3.eml
+path/to/allfacstaff/data/eml/Trash/4.eml
+path/to/allfacstaff/data/pdf/Inbox/1.pdf
+path/to/allfacstaff/data/pdf/Inbox/2.pdf
+path/to/allfacstaff/data/pdf/Trash/3.pdf
+path/to/allfacstaff/data/pdf/Trash/4.pdf
 path/to/otherFile.docx
 ```
-
-## Folder-level files (mbox)
+	
+### Example 2
 
 **Command**
 
-`mailbagit path/to/account --mailbag-name allfacstaff -i mbox -d eml pdf`
+mailbagit path/to/parentDirectory -m allfacstaff -i pst -d pdf
 
 **Input**
-
 ```
-path/to/account/Inbox.mbox
-path/to/account/Trash.mbox
-path/to/account/otherFile.docx
+path/to/parentDirectory/faculty/Dave.pst
+path/to/parentDirectory/faculty/Fatima.pst
+path/to/parentDirectory/staff/Eric.pst
+path/to/parentDirectory/staff/save.pst
+path/to/parentDirectory/otherFile.docx
 ```
 
-_ignores all files without .mbox extension (not case sensitive)_
+**Metadata Examples**
+
+message1
+	Original-Filename: faculty/Dave.pst
+	Message-Path: Top of Outlook data file/Inbox
+message2
+	Original-Filename: faculty/Dave.pst
+	Message-Path: Top of Outlook data file/Inbox/Listservs
+message3
+	Original-Filename: faculty/Fatima.pst
+	Message-Path: Top of Outlook data file/Inbox
+message4
+	Original-Filename: staff/Eric.pst
+	Message-Path: Top of Outlook data file/Inbox
+message5
+	Original-Filename: staff/save.pst
+	Message-Path: Top of Outlook data file/Save
 
 **Output**
 
 ```
-path/to/account/allfacstaff/bagit.txt
-path/to/account/allfacstaff/bagit.txt
-path/to/account/allfacstaff/mailbag.csv
+path/to/parentDirectory/allfacstaff/bagit.txt
+path/to/parentDirectory/allfacstaff/bagit.txt
+path/to/parentDirectory/allfacstaff/mailbag.csv
 ...
-path/to/account/allfacstaff/data/mbox/Inbox.mbox
-path/to/account/allfacstaff/data/mbox/Trash.mbox
-path/to/account/allfacstaff/data/eml/Inbox/message1.eml
-path/to/account/allfacstaff/data/eml/Inbox/message2.eml
-path/to/account/allfacstaff/data/eml/Trash/message1.eml
-path/to/account/allfacstaff/data/eml/Trash/message2.eml
-path/to/account/allfacstaff/data/pdf/Inbox/message1.pdf
-path/to/account/allfacstaff/data/pdf/Inbox/message2.pdf
-path/to/account/allfacstaff/data/pdf/Trash/message1.pdf
-path/to/account/allfacstaff/data/pdf/Trash/message2.pdf
-path/to/account/otherFile.docx
+path/to/parentDirectory/allfacstaff/data/pst/faculty/Dave.pst
+path/to/parentDirectory/allfacstaff/data/pst/faculty/Fatima.pst
+path/to/parentDirectory/allfacstaff/data/pst/staff/Eric.pst
+path/to/parentDirectory/allfacstaff/data/pst/staff/save.pst
+path/to/parentDirectory/allfacstaff/data/pdf/faculty/Dave/Inbox/Top of Outlook data file/Inbox/1.pdf
+path/to/parentDirectory/allfacstaff/data/pdf/faculty/Dave/Inbox/Top of Outlook data file/Inbox/Listservs/2.pdf
+path/to/parentDirectory/allfacstaff/data/pdf/faculty/Fatima/Top of Outlook data file/Inbox/3.pdf
+path/to/parentDirectory/allfacstaff/data/pdf/staff/Eric/Top of Outlook data file/Inbox/3.pdf
+path/to/parentDirectory/allfacstaff/data/pdf/staff/save/Top of Outlook data file/Save/4.pdf
+path/to/parentDirectory/otherFile.docx
 ```
 
-## Message-level files (eml, msg)
+## Folder-level files (mbox)
+
+### Example 3
+
+**Command**
+	
+mailbagit path/to/parentDirectory -m account_export -i mbox -d pdf
+
+**Input**
+```
+path/to/parentDirectory/Inbox.mbox
+path/to/parentDirectory/Inbox/Listservs.mbox
+path/to/parentDirectory/Trash.mbox
+path/to/parentDirectory/otherFile.docx
+```
+_ignores all files without .mbox extension (not case sensitive)_
+
+**Metadata Examples**
+
+message1
+	Original-Filename: Inbox.mbox
+	Message-Path: Inbox
+message2
+	Original-Filename: Inbox.mbox
+	Message-Path: Inbox
+message3
+	Original-Filename: Inbox/Listservs.mbox
+	Message-Path: Inbox/Listservs
+message4
+	Original-Filename: Inbox/Listservs.mbox
+	Message-Path: Inbox/Listservs
+message5
+	Original-Filename: Trash.mbox
+	Message-Path: Trash
+
+**Output**
+
+```
+path/to/parentDirectory/account_export/bagit.txt
+path/to/parentDirectory/account_export/bagit.txt
+path/to/parentDirectory/account_export/mailbag.csv
+...
+path/to/parentDirectory/account_export/data/mbox/Inbox.mbox
+path/to/parentDirectory/account_export/data/mbox/Inbox/Listservs.mbox
+path/to/parentDirectory/account_export/data/mbox/Trash.mbox
+path/to/parentDirectory/account_export/data/eml/Inbox/1.eml
+path/to/parentDirectory/account_export/data/eml/Inbox/2.eml
+path/to/parentDirectory/account_export/data/eml/Inbox/Listservs/3.eml
+path/to/parentDirectory/account_export/data/eml/Inbox/Listservs/4.eml
+path/to/parentDirectory/account_export/data/eml/Trash/5.eml
+path/to/parentDirectory/account_export/data/pdf/Inbox/1.pdf
+path/to/parentDirectory/account_export/data/pdf/Inbox/2.pdf
+path/to/parentDirectory/account_export/data/pdf/Inbox/Listservs/3.pdf
+path/to/parentDirectory/account_export/data/pdf/Inbox/Listservs/4.pdf
+path/to/parentDirectory/account_export/data/pdf/Trash/5.pdf
+path/to/parentDirectory/otherFile.docx
+```
+
+
+### Example 4
 
 **Command**
 
-`mailbagit path/to/parentDirectory -m allfacstaff -i eml -d pdf`
+mailbagit path/to/parentDirectory -m faculty -i mbox -d pdf
 
 **Input**
+```
+path/to/parentDirectory/Dave/inbox.mbox
+path/to/parentDirectory/Dave/trash.mbox
+path/to/parentDirectory/Fatima/inbox.mbox
+path/to/parentDirectory/Fatima/listservs.mbox
+```
 
+**Metadata Examples**
+
+message1
+	Original-Filename: Dave/inbox.mbox
+	Message-Path: Dave/inbox
+message2
+	Original-Filename: Dave/inbox.mbox
+	Message-Path: Dave/inbox
+message3
+	Original-Filename: Dave/trash.mbox
+	Message-Path: Dave/trash
+message4
+	Original-Filename: Fatima/inbox.mbox
+	Message-Path: Fatima/inbox
+message5
+	Original-Filename: Fatima/listservs.mbox
+	Message-Path: Fatima/listservs
+
+**Output**
+
+```
+path/to/parentDirectory/faculty/bagit.txt
+path/to/parentDirectory/faculty/bagit.txt
+path/to/parentDirectory/faculty/mailbag.csv
+...
+path/to/parentDirectory/faculty/data/mbox/Dave/inbox.mbox
+path/to/parentDirectory/faculty/data/mbox/Dave/trash.mbox
+path/to/parentDirectory/faculty/data/mbox/Fatima/inbox.mbox
+path/to/parentDirectory/faculty/data/mbox/Fatima/listservs.mbox
+path/to/parentDirectory/faculty/data/eml/Dave/inbox/1.eml
+path/to/parentDirectory/faculty/data/eml/Dave/inbox/2.eml
+path/to/parentDirectory/faculty/data/eml/Dave/trash/3.eml
+path/to/parentDirectory/faculty/data/eml/Fatima/inbox/4.eml
+path/to/parentDirectory/faculty/data/eml/Fatima/listservs/5.eml
+path/to/parentDirectory/faculty/data/pdf/Dave/inbox/1.pdf
+path/to/parentDirectory/faculty/data/pdf/Dave/inbox/2.pdf
+path/to/parentDirectory/faculty/data/pdf/Dave/trash/3.pdf
+path/to/parentDirectory/faculty/data/pdf/Fatima/inbox/4.pdf
+path/to/parentDirectory/faculty/data/pdf/Fatima/listservs/5.pdf
+path/to/parentDirectory/otherFile.docx
+```
+
+### Example 5
+
+**Command**
+
+mailbagit path/to/All mail Including Spam and Trash.mbox -m account -i mbox -d pdf
+
+**Input**
+```
+path/to/All mail Including Spam and Trash.mbox
+path/to/otherFile.docx
+```
+
+_ignores all files without .pst extension (not case sensitive)_
+
+**Metadata Examples**
+
+message1
+	Original-Filename: All mail Including Spam and Trash.mbox
+	Message-Path: /
+message2
+	Original-Filename: All mail Including Spam and Trash.mbox
+	Message-Path: /
+message3
+	Original-Filename: All mail Including Spam and Trash.mbox
+	Message-Path: /
+message4
+	Original-Filename: All mail Including Spam and Trash.mbox
+	Message-Path: /
+	
+**Output**
+
+```
+path/to/account/bagit.txt
+path/to/account/bagit.txt
+path/to/account/mailbag.csv
+...
+path/to/account/data/mbox/All mail Including Spam and Trash.mbox
+path/to/account/data/eml/1.eml
+path/to/account/data/eml/2.eml
+path/to/account/data/eml/3.eml
+path/to/account/data/eml/4.eml
+path/to/account/data/pdf/1.pdf
+path/to/account/data/pdf/2.pdf
+path/to/account/data/pdf/3.pdf
+path/to/account/data/pdf/4.pdf
+```
+
+_This case is a Gmail export example. Here the .mbox is a flat file even though it contains multiple folders. The folder of a message is only documented by using a custom Gmail-specific `X-Gmail-Labels` header._
+
+
+## Message-level files (eml, msg)
+
+### Example 6
+
+**Command**
+
+mailbagit path/to/parentDirectory -m allfacstaff -i eml -d pdf
+
+**Input**
 ```
 path/to/parentDirectory/Inbox/message1.eml
 path/to/parentDirectory/Inbox/message2.eml
@@ -89,6 +325,31 @@ path/to/parentDirectory/otherFile.docx
 
 _ignores all files without .eml extension (not case sensitive) and directories that do not contain .eml files_
 
+**Metadata Examples**
+
+message1
+	Original-Filename: message1.eml
+	Message-Path: Inbox
+message2
+	Original-Filename: message2.eml
+	Message-Path: Inbox
+message3
+	Original-Filename: message1.eml
+	Message-Path: Inbox/Listservs
+message4
+	Original-Filename: message2.eml
+	Message-Path: Inbox/Listservs
+message5
+	Original-Filename: message1.eml
+	Message-Path: Inbox/Listservs/Code4Lib
+message6
+	Original-Filename: message2.eml
+	Message-Path: Inbox/Listservs/Code4Lib
+message7
+	Original-Filename: spam.eml
+	Message-Path: Trash
+	
+	
 **Output**
 
 ```
@@ -108,9 +369,10 @@ parentDirectory/allfacstaff/data/pdf/Inbox/Listservs/message1.pdf
 parentDirectory/allfacstaff/data/pdf/Inbox/Listservs/message2.pdf
 parentDirectory/allfacstaff/data/pdf/Inbox/Listservs/Code4Lib/message1.pdf
 parentDirectory/allfacstaff/data/pdf/Inbox/Listservs/Code4Lib/message2.pdf
-parentDirectory/allfacstaff/data/pdf/Trash/spam.eml
+parentDirectory/allfacstaff/data/pdf/Trash/spam.pdf
 ```
-
+	
+	
 **Problem: What to do if a directory contains both .eml and other files?**
 
 ```
@@ -122,25 +384,4 @@ parentDirectory/allfacstaff/data/pdf/Trash/spam.eml
     path/to/parentDirectory/Inbox/Listservs/Code4Lib/message1.eml
     path/to/parentDirectory/Inbox/Listservs/Code4Lib/message2.eml
     path/to/parentDirectory/Trash/spam.eml
-```
-
-## IMAP
-
-**Command**
-
-`mailbagit path/to/output -m allfacstaff -i imap -d mbox pdf -- imap_host imap.gmail.com --imap_user sample@gmail.com --imap_password password`
-
-**Output**
-
-```
-path/to/output/allfacstaff/bagit.txt
-path/to/output/allfacstaff/mailbag.csv
-...
-path/to/output/allfacstaff/data/mbox/allfacstaff.mbox
-path/to/output/allfacstaff/data/pdf/Inbox/message1.pdf
-path/to/output/allfacstaff/data/pdf/Inbox/message2.pdf
-path/to/output/allfacstaff/data/pdf/Inbox/Listservs/message1.pdf
-path/to/output/allfacstaff/data/pdf/Inbox/Listservs/message2.pdf
-path/to/output/allfacstaff/data/pdf/Inbox/Listservs/Code4Lib/message1.pdf
-path/to/output/allfacstaff/data/pdf/Inbox/Listservs/Code4Lib/message2.pdf
 ```
