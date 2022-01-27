@@ -26,7 +26,7 @@ mailbagit path/to/mail.mbox path/to/more.mbox ...
 
 ## Message-Path and Original-Filename
 
-A mailbag is not opinionated on if you are packaging a single or multiple email accounts, but it does try to use the inputs's directory structure and filenames to extract the folder structure for each message. This is dependent on:
+A mailbag is not opinionated on if you are packaging a single or multiple email accounts, but it does try to use the input's directory structure and filenames to extract the folder structure for each message. Mailbagit extracts this to a **Message-Path** field. The rules for how the **Message-Path** field is extracted are dependent on the type of input file:
 
 * Account-level files (pst)
 	* Uses email account folder structure from within the PST. Does not use directory structure on disk.
@@ -36,7 +36,7 @@ A mailbag is not opinionated on if you are packaging a single or multiple email 
 	* Uses the directory structure on disk, but does not use the filename of the source file.
 	
 	
-A mailbag also used an Original-Filename field to document the source file of each message. This field contains the relative path from the payload or data directory of the mailbag.
+A mailbag also used an **Original-Filename** field to document the source file of each message. This field contains the relative path from the payload or data directory of the mailbag.
 
 ## Account-level files (pst)
 
