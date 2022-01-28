@@ -140,8 +140,8 @@ path/to/parentDirectory/allfacstaff/data/pst/staff/save.pst
 path/to/parentDirectory/allfacstaff/data/pdf/faculty/Dave/Top of Outlook data file/Inbox/1.pdf
 path/to/parentDirectory/allfacstaff/data/pdf/faculty/Dave/Top of Outlook data file/Inbox/Listservs/2.pdf
 path/to/parentDirectory/allfacstaff/data/pdf/faculty/Fatima/Top of Outlook data file/Inbox/3.pdf
-path/to/parentDirectory/allfacstaff/data/pdf/staff/Eric/Top of Outlook data file/Inbox/3.pdf
-path/to/parentDirectory/allfacstaff/data/pdf/staff/save/Top of Outlook data file/Save/4.pdf
+path/to/parentDirectory/allfacstaff/data/pdf/staff/Eric/Top of Outlook data file/Inbox/4.pdf
+path/to/parentDirectory/allfacstaff/data/pdf/staff/save/Top of Outlook data file/Save/5.pdf
 path/to/parentDirectory/otherFile.docx
 ```
 
