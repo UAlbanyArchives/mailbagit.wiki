@@ -5,7 +5,7 @@ mailbagit uses the bagit-python directory input, but accepts both paths to indiv
 ```
 mailbagit path/to/account --mailbag-name account -i eml -d pdf
 mailbagit path/to/account.pst --mailbag-name account -i pst -d eml pdf
-mailbagit path/to/email .msg --mailbag-name email -i msg -d pdf
+mailbagit path/to/email.msg --mailbag-name email -i msg -d pdf
 mailbagit path/to/account.mbox --mailbag-name account -i mbox -d eml 
 mailbagit path/to/email --mailbag-name email -i mbox -d pdf
 ```
