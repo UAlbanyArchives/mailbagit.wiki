@@ -6,8 +6,8 @@ mailbagit uses the bagit-python directory input, but accepts both paths to indiv
 mailbagit path/to/account --mailbag-name account -i eml -d pdf
 mailbagit path/to/account.pst --mailbag-name account -i pst -d eml pdf
 mailbagit path/to/email.msg --mailbag-name email -i msg -d pdf
-mailbagit path/to/account.mbox --mailbag-name account -i mbox -d eml 
-mailbagit path/to/email --mailbag-name email -i mbox -d pdf
+mailbagit path/to/account.mbox -m account -i mbox -d eml 
+mailbagit path/to/email -m email -i mbox -d pdf
 ```
 
 [bagit-python](https://github.com/LibraryOfCongress/bagit-python) supports multiple directory input arguments:
@@ -20,7 +20,7 @@ bagit.py path/to/stuff path/to/more/stuff
 Unlike bagit-python, mailbagit will only support one input path argument. If you give it more it will raise an error:
 
 ```
-mailbagit path/to/mail.mbox path/to/more.mbox ...
+mailbagit path/to/mail.mbox path/to/more.mbox -m account -i mbox -d eml
 >  2022-01-27 13:39.05 [error    ] Multiple input paths provided. Mailbagit only supports single **Input** paths. You may want to try providing a directory of email or running the command multiple times to create multiple mailbags.
 ```
 
