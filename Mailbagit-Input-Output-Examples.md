@@ -46,7 +46,7 @@ A mailbag also uses an **Original-Filename** field to document the source file o
 
 **Command**
 
-mailbagit path/to/account.pst -m allfacstaff -i pst -d eml pdf
+mailbagit path/to/account.pst --mailbag-name allfacstaff --input pst --derivatives eml pdf
 
 **Input**
 ```
