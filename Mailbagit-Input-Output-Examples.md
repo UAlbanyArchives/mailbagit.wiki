@@ -59,17 +59,17 @@ _ignores all files without .pst extension (not case sensitive)_
 **Metadata Examples**
 
 * message1
-  * Original-Filename: account.pst
-  * Message-Path: Top of Outlook data file/Inbox
+  * Original-Filename: `account.pst`
+  * Message-Path: `Top of Outlook data file/Inbox`
 * message2
-  * Original-Filename: account.pst
-  * Message-Path: Top of Outlook data file/Inbox
+  * Original-Filename: `account.pst`
+  * Message-Path: `Top of Outlook data file/Inbox`
 * message3
-  * Original-Filename: account.pst
-  * Message-Path: Top of Outlook data file/Trash
+  * Original-Filename: `account.pst`
+  * Message-Path: `Top of Outlook data file/Trash`
 * message4
-  * Original-Filename: account.pst
-  * Message-Path: Top of Outlook data file/Trash
+  * Original-Filename: `account.pst`
+  * Message-Path: `Top of Outlook data file/Trash`
 	
 **Output**
 
