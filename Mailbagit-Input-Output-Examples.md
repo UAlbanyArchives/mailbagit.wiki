@@ -21,7 +21,7 @@ Unlike bagit-python, mailbagit will only support one input path argument. If you
 
 ```
 mailbagit path/to/mail.mbox path/to/more.mbox -m account -i mbox -d eml
->  2022-01-27 13:39.05 [error    ] Multiple input paths provided. Mailbagit only supports single **Input** paths. You may want to try providing a directory of email or running the command multiple times to create multiple mailbags.
+>  2022-01-27 13:39.05 [error    ] Multiple input paths provided. Mailbagit only supports single input paths. You may want to try providing a directory of email or running the command multiple times to create multiple mailbags.
 ```
 
 ## Message-Path and Original-Filename
