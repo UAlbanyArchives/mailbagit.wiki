@@ -392,3 +392,5 @@ parentDirectory/allfacstaff/data/pdf/Trash/spam.pdf
     path/to/parentDirectory/Inbox/Listservs/Code4Lib/message2.eml
     path/to/parentDirectory/Trash/spam.eml
 ```
+
+_Right now, the option is to include these files in the mailbag. This could be an issue if a uses tries to package a directory of, say, emls and another email format. In these cases the other formats will be included in the mailbag, but won't be documented in `mailbag.csv` or used to create any derivative files._
