@@ -31,7 +31,7 @@ A mailbag is not opinionated on if you are packaging a single or multiple email 
 The Mailbagit tool attempts to extract this arragement to a **Message-Path** field. This field is used to the arrangement of derivative formats within the packaged mailbag. The rules for how the **Message-Path** field is extracted are dependent on the type of input file:
 
 * Account-level files (pst)
-	* Uses email account folder structure from within the PST. Does not use directory structure on disk.
+	* Uses the directory structure on disk as well as the email account folder structure from within the PST.
 * Folder-level files (mbox)
 	* Uses the directory structure on disk as well as the filename of each .mbox file.
 * Message-level files (eml, msg)
