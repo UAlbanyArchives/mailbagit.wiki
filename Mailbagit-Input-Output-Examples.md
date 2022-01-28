@@ -109,21 +109,21 @@ path/to/parentDirectory/otherFile.docx
 
 **Metadata Examples**
 
-message1
-	Original-Filename: faculty/Dave.pst
-	Message-Path: Top of Outlook data file/Inbox
-message2
-	Original-Filename: faculty/Dave.pst
-	Message-Path: Top of Outlook data file/Inbox/Listservs
-message3
-	Original-Filename: faculty/Fatima.pst
-	Message-Path: Top of Outlook data file/Inbox
-message4
-	Original-Filename: staff/Eric.pst
-	Message-Path: Top of Outlook data file/Inbox
-message5
-	Original-Filename: staff/save.pst
-	Message-Path: Top of Outlook data file/Save
+* message1
+  * Original-Filename: faculty/Dave.pst
+  * Message-Path: Top of Outlook data file/Inbox
+* message2
+  * Original-Filename: faculty/Dave.pst
+  * Message-Path: Top of Outlook data file/Inbox/Listservs
+* message3
+  * Original-Filename: faculty/Fatima.pst
+  * Message-Path: Top of Outlook data file/Inbox
+* message4
+  * Original-Filename: staff/Eric.pst
+  * Message-Path: Top of Outlook data file/Inbox
+* message5
+  * Original-Filename: staff/save.pst
+  * Message-Path: Top of Outlook data file/Save
 
 **Output**
 
@@ -163,21 +163,21 @@ _ignores all files without .mbox extension (not case sensitive)_
 
 **Metadata Examples**
 
-message1
-	Original-Filename: Inbox.mbox
-	Message-Path: Inbox
-message2
-	Original-Filename: Inbox.mbox
-	Message-Path: Inbox
-message3
-	Original-Filename: Inbox/Listservs.mbox
-	Message-Path: Inbox/Listservs
-message4
-	Original-Filename: Inbox/Listservs.mbox
-	Message-Path: Inbox/Listservs
-message5
-	Original-Filename: Trash.mbox
-	Message-Path: Trash
+* message1
+  * Original-Filename: Inbox.mbox
+  * Message-Path: Inbox
+* message2
+  * Original-Filename: Inbox.mbox
+  * Message-Path: Inbox
+* message3
+  * Original-Filename: Inbox/Listservs.mbox
+  * Message-Path: Inbox/Listservs
+* message4
+  * Original-Filename: Inbox/Listservs.mbox
+  * Message-Path: Inbox/Listservs
+* message5
+  * Original-Filename: Trash.mbox
+  * Message-Path: Trash
 
 **Output**
 
@@ -219,21 +219,21 @@ path/to/parentDirectory/Fatima/listservs.mbox
 
 **Metadata Examples**
 
-message1
-	Original-Filename: Dave/inbox.mbox
-	Message-Path: Dave/inbox
-message2
-	Original-Filename: Dave/inbox.mbox
-	Message-Path: Dave/inbox
-message3
-	Original-Filename: Dave/trash.mbox
-	Message-Path: Dave/trash
-message4
-	Original-Filename: Fatima/inbox.mbox
-	Message-Path: Fatima/inbox
-message5
-	Original-Filename: Fatima/listservs.mbox
-	Message-Path: Fatima/listservs
+* message1
+  * Original-Filename: Dave/inbox.mbox
+  * Message-Path: Dave/inbox
+* message2
+  * Original-Filename: Dave/inbox.mbox
+  * Message-Path: Dave/inbox
+* message3
+  * Original-Filename: Dave/trash.mbox
+  * Message-Path: Dave/trash
+* message4
+  * Original-Filename: Fatima/inbox.mbox
+  * Message-Path: Fatima/inbox
+* message5
+  * Original-Filename: Fatima/listservs.mbox
+  * Message-Path: Fatima/listservs
 
 **Output**
 
@@ -275,18 +275,18 @@ _ignores all files without .mbox extension (not case sensitive)_
 
 **Metadata Examples**
 
-message1
-	Original-Filename: All mail Including Spam and Trash.mbox
-	Message-Path: All mail Including Spam and Trash
-message2
-	Original-Filename: All mail Including Spam and Trash.mbox
-	Message-Path: All mail Including Spam and Trash
-message3
-	Original-Filename: All mail Including Spam and Trash.mbox
-	Message-Path: All mail Including Spam and Trash
-message4
-	Original-Filename: All mail Including Spam and Trash.mbox
-	Message-Path: All mail Including Spam and Trash
+* message1
+  * Original-Filename: All mail Including Spam and Trash.mbox
+  * Message-Path: All mail Including Spam and Trash
+* message2
+  * Original-Filename: All mail Including Spam and Trash.mbox
+  * Message-Path: All mail Including Spam and Trash
+* message3
+  * Original-Filename: All mail Including Spam and Trash.mbox
+  * Message-Path: All mail Including Spam and Trash
+* message4
+  * Original-Filename: All mail Including Spam and Trash.mbox
+  * Message-Path: All mail Including Spam and Trash
 	
 **Output**
 
@@ -333,27 +333,27 @@ _ignores all files without .eml extension (not case sensitive) and directories t
 
 **Metadata Examples**
 
-message1
-	Original-Filename: message1.eml
-	Message-Path: Inbox
-message2
-	Original-Filename: message2.eml
-	Message-Path: Inbox
-message3
-	Original-Filename: message1.eml
-	Message-Path: Inbox/Listservs
-message4
-	Original-Filename: message2.eml
-	Message-Path: Inbox/Listservs
-message5
-	Original-Filename: message1.eml
-	Message-Path: Inbox/Listservs/Code4Lib
-message6
-	Original-Filename: message2.eml
-	Message-Path: Inbox/Listservs/Code4Lib
-message7
-	Original-Filename: spam.eml
-	Message-Path: Trash
+* message1
+  * Original-Filename: message1.eml
+  * Message-Path: Inbox
+* message2
+  * Original-Filename: message2.eml
+  * Message-Path: Inbox
+* message3
+  * Original-Filename: message1.eml
+  * Message-Path: Inbox/Listservs
+* message4
+  * Original-Filename: message2.eml
+  * Message-Path: Inbox/Listservs
+* message5
+  * Original-Filename: message1.eml
+  * Message-Path: Inbox/Listservs/Code4Lib
+* message6
+  * Original-Filename: message2.eml
+  * Message-Path: Inbox/Listservs/Code4Lib
+* message7
+  * Original-Filename: spam.eml
+  * Message-Path: Trash
 	
 	
 **Output**
