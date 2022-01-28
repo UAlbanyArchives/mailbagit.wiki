@@ -31,7 +31,7 @@ A mailbag is not opinionated on if you are packaging a single or multiple email 
 The Mailbagit tool attempts to extract this arrangement to a **Message-Path** field. This field is used to the arrangement of derivative formats within the packaged mailbag. The rules for how the **Message-Path** field is extracted are dependent on the type of input file:
 
 * Account-level files (pst)
-	* Uses the directory structure on disk as well as the email account folder structure from within the PST.
+	* Uses the directory structure on disk, the filename of each .pst file, and the email account folder structure from within the PST.
 * Folder-level files (mbox)
 	* Uses the directory structure on disk as well as the filename of each .mbox file.
 * Message-level files (eml, msg)
@@ -60,16 +60,16 @@ _ignores all files without .pst extension (not case sensitive)_
 
 * message1
   * Original-Filename: `account.pst`
-  * Message-Path: `Top of Outlook data file/Inbox`
+  * Message-Path: `account/Top of Outlook data file/Inbox`
 * message2
   * Original-Filename: `account.pst`
-  * Message-Path: `Top of Outlook data file/Inbox`
+  * Message-Path: `account/Top of Outlook data file/Inbox`
 * message3
   * Original-Filename: `account.pst`
-  * Message-Path: `Top of Outlook data file/Trash`
+  * Message-Path: `account/Top of Outlook data file/Trash`
 * message4
   * Original-Filename: `account.pst`
-  * Message-Path: `Top of Outlook data file/Trash`
+  * Message-Path: `account/Top of Outlook data file/Trash`
 	
 **Output**
 
@@ -79,16 +79,17 @@ path/to/allfacstaff/bagit.txt
 path/to/allfacstaff/mailbag.csv
 ...
 path/to/allfacstaff/data/pst/account.pst
-path/to/allfacstaff/data/eml/Top of Outlook data file/Inbox/1.eml
-path/to/allfacstaff/data/eml/Top of Outlook data file/Inbox/2.eml
-path/to/allfacstaff/data/eml/Top of Outlook data file/Trash/3.eml
-path/to/allfacstaff/data/eml/Top of Outlook data file/Trash/4.eml
-path/to/allfacstaff/data/pdf/Top of Outlook data file/Inbox/1.pdf
-path/to/allfacstaff/data/pdf/Top of Outlook data file/Inbox/2.pdf
-path/to/allfacstaff/data/pdf/Top of Outlook data file/Trash/3.pdf
-path/to/allfacstaff/data/pdf/Top of Outlook data file/Trash/4.pdf
+path/to/allfacstaff/data/eml/account/Top of Outlook data file/Inbox/1.eml
+path/to/allfacstaff/data/eml/account/Top of Outlook data file/Inbox/2.eml
+path/to/allfacstaff/data/eml/account/Top of Outlook data file/Trash/3.eml
+path/to/allfacstaff/data/eml/account/Top of Outlook data file/Trash/4.eml
+path/to/allfacstaff/data/pdf/account/Top of Outlook data file/Inbox/1.pdf
+path/to/allfacstaff/data/pdf/account/Top of Outlook data file/Inbox/2.pdf
+path/to/allfacstaff/data/pdf/account/Top of Outlook data file/Trash/3.pdf
+path/to/allfacstaff/data/pdf/account/Top of Outlook data file/Trash/4.pdf
 path/to/otherFile.docx
 ```
+_In this case mailbagit could potentially ignore the filename for PSTs ("account") when building the Message-Path, but this can cause conflicts, as in Example 2._
 
 _mailbagit could potentially ignore "Top of Outlook data file," but it is unclear if this is consistent across all PST files. This top folder may also contain messages._
 	
@@ -111,19 +112,19 @@ path/to/parentDirectory/otherFile.docx
 
 * message1
   * Original-Filename: faculty/Dave.pst
-  * Message-Path: Top of Outlook data file/Inbox
+  * Message-Path: faculty/Eric/Top of Outlook data file/Inbox
 * message2
   * Original-Filename: faculty/Dave.pst
-  * Message-Path: Top of Outlook data file/Inbox/Listservs
+  * Message-Path: faculty/Eric/Top of Outlook data file/Inbox/Listservs
 * message3
   * Original-Filename: faculty/Fatima.pst
-  * Message-Path: Top of Outlook data file/Inbox
+  * Message-Path: faculty/Eric/Top of Outlook data file/Inbox
 * message4
   * Original-Filename: staff/Eric.pst
-  * Message-Path: Top of Outlook data file/Inbox
+  * Message-Path: staff/Eric/Top of Outlook data file/Inbox
 * message5
   * Original-Filename: staff/save.pst
-  * Message-Path: Top of Outlook data file/Save
+  * Message-Path: staff/Eric/Top of Outlook data file/Save
 
 **Output**
 
@@ -136,8 +137,8 @@ path/to/parentDirectory/allfacstaff/data/pst/faculty/Dave.pst
 path/to/parentDirectory/allfacstaff/data/pst/faculty/Fatima.pst
 path/to/parentDirectory/allfacstaff/data/pst/staff/Eric.pst
 path/to/parentDirectory/allfacstaff/data/pst/staff/save.pst
-path/to/parentDirectory/allfacstaff/data/pdf/faculty/Dave/Inbox/Top of Outlook data file/Inbox/1.pdf
-path/to/parentDirectory/allfacstaff/data/pdf/faculty/Dave/Inbox/Top of Outlook data file/Inbox/Listservs/2.pdf
+path/to/parentDirectory/allfacstaff/data/pdf/faculty/Dave/Top of Outlook data file/Inbox/1.pdf
+path/to/parentDirectory/allfacstaff/data/pdf/faculty/Dave/Top of Outlook data file/Inbox/Listservs/2.pdf
 path/to/parentDirectory/allfacstaff/data/pdf/faculty/Fatima/Top of Outlook data file/Inbox/3.pdf
 path/to/parentDirectory/allfacstaff/data/pdf/staff/Eric/Top of Outlook data file/Inbox/3.pdf
 path/to/parentDirectory/allfacstaff/data/pdf/staff/save/Top of Outlook data file/Save/4.pdf
