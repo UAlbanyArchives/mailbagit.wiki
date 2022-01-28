@@ -28,7 +28,7 @@ mailbagit path/to/mail.mbox path/to/more.mbox ...
 
 A mailbag is not opinionated on if you are packaging a single or multiple email accounts, but it does try to use the input's directory structure and filenames to extract the folder structure for each message. This may be problematic, as the the arrangement of a directory of email data may or may not define the intellectual arrangement of the email.
 
-The Mailbagit tool attempts to extract this arragement to a **Message-Path** field. This field is used to the arrangement of derivative formats within the packaged mailbag. The rules for how the **Message-Path** field is extracted are dependent on the type of input file:
+The Mailbagit tool attempts to extract this arrangement to a **Message-Path** field. This field is used to the arrangement of derivative formats within the packaged mailbag. The rules for how the **Message-Path** field is extracted are dependent on the type of input file:
 
 * Account-level files (pst)
 	* Uses the directory structure on disk as well as the email account folder structure from within the PST.
@@ -96,7 +96,7 @@ _mailbagit could potentially ignore "Top of Outlook data file," but it is unclea
 
 **Command**
 
-mailbagit path/to/parentDirectory -m allfacstaff -i pst -d pdf
+`mailbagit path/to/parentDirectory -m allfacstaff -i pst -d pdf`
 
 **Input**
 ```
@@ -150,7 +150,7 @@ path/to/parentDirectory/otherFile.docx
 
 **Command**
 	
-mailbagit path/to/parentDirectory -m account_export -i mbox -d pdf
+`mailbagit path/to/parentDirectory -m account_export -i mbox -d pdf`
 
 **Input**
 ```
@@ -207,7 +207,7 @@ path/to/parentDirectory/otherFile.docx
 
 **Command**
 
-mailbagit path/to/parentDirectory -m faculty -i mbox -d pdf
+`mailbagit path/to/parentDirectory -m faculty -i mbox -d pdf`
 
 **Input**
 ```
@@ -263,7 +263,7 @@ path/to/parentDirectory/otherFile.docx
 
 **Command**
 
-mailbagit path/to/All mail Including Spam and Trash.mbox -m account -i mbox -d pdf
+`mailbagit path/to/All mail Including Spam and Trash.mbox -m account -i mbox -d pdf`
 
 **Input**
 ```
@@ -315,7 +315,7 @@ _This case is a Gmail export example. Here the .mbox is a flat file even though 
 
 **Command**
 
-mailbagit path/to/parentDirectory -m allfacstaff -i eml -d pdf
+`mailbagit path/to/parentDirectory -m allfacstaff -i eml -d pdf`
 
 **Input**
 ```
