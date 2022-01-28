@@ -3,9 +3,9 @@
 mailbagit uses the bagit-python directory input, but accepts both paths to individual files and directories:
 
 ```
-mailbagit path/to/email --mailbag-name email -i eml -d pdf
+mailbagit path/to/account --mailbag-name account -i eml -d pdf
 mailbagit path/to/account.pst --mailbag-name account -i pst -d eml pdf
-mailbagit path/to/account.msg --mailbag-name account -i msg -d pdf
+mailbagit path/to/email .msg --mailbag-name email -i msg -d pdf
 mailbagit path/to/account.mbox --mailbag-name account -i mbox -d eml 
 mailbagit path/to/email --mailbag-name email -i mbox -d pdf
 ```
@@ -267,22 +267,22 @@ path/to/All mail Including Spam and Trash.mbox
 path/to/otherFile.docx
 ```
 
-_ignores all files without .pst extension (not case sensitive)_
+_ignores all files without .mbox extension (not case sensitive)_
 
 **Metadata Examples**
 
 message1
 	Original-Filename: All mail Including Spam and Trash.mbox
-	Message-Path: /
+	Message-Path: All mail Including Spam and Trash
 message2
 	Original-Filename: All mail Including Spam and Trash.mbox
-	Message-Path: /
+	Message-Path: All mail Including Spam and Trash
 message3
 	Original-Filename: All mail Including Spam and Trash.mbox
-	Message-Path: /
+	Message-Path: All mail Including Spam and Trash
 message4
 	Original-Filename: All mail Including Spam and Trash.mbox
-	Message-Path: /
+	Message-Path: All mail Including Spam and Trash
 	
 **Output**
 
@@ -292,17 +292,17 @@ path/to/account/bagit.txt
 path/to/account/mailbag.csv
 ...
 path/to/account/data/mbox/All mail Including Spam and Trash.mbox
-path/to/account/data/eml/1.eml
-path/to/account/data/eml/2.eml
-path/to/account/data/eml/3.eml
-path/to/account/data/eml/4.eml
-path/to/account/data/pdf/1.pdf
-path/to/account/data/pdf/2.pdf
-path/to/account/data/pdf/3.pdf
-path/to/account/data/pdf/4.pdf
+path/to/account/data/eml/All mail Including Spam and Trash/1.eml
+path/to/account/data/eml/All mail Including Spam and Trash/2.eml
+path/to/account/data/eml/All mail Including Spam and Trash/3.eml
+path/to/account/data/eml/All mail Including Spam and Trash/4.eml
+path/to/account/data/pdf/All mail Including Spam and Trash/1.pdf
+path/to/account/data/pdf/All mail Including Spam and Trash/2.pdf
+path/to/account/data/pdf/All mail Including Spam and Trash/3.pdf
+path/to/account/data/pdf/All mail Including Spam and Trash/4.pdf
 ```
 
-_This case is a Gmail export example. Here the .mbox is a flat file even though it contains multiple folders. The folder of a message is only documented by using a custom Gmail-specific `X-Gmail-Labels` header._
+_This case is a Gmail export example. Here the .mbox is a flat file even though it contains multiple folders. The folder of a message is only documented by using a custom Gmail-specific `X-Gmail-Labels` header. It's probably possible to have a separate Gmail-Mbox parser that uses this header instead of the filename, but the boundaries of this are unclear. Non-Gmail MBOXs may also have filenames that do not describe any arrangement._
 
 
 ## Message-level files (eml, msg)
