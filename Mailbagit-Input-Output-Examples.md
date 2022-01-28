@@ -89,6 +89,8 @@ path/to/allfacstaff/data/pdf/Top of Outlook data file/Trash/3.pdf
 path/to/allfacstaff/data/pdf/Top of Outlook data file/Trash/4.pdf
 path/to/otherFile.docx
 ```
+
+_mailbagit could potentially ignore "Top of Outlook data file," but it is unclear if this is consistent across all PST files. This top folder may also contain messages._
 	
 ### Example 2
 
