@@ -38,7 +38,7 @@ The Mailbagit tool attempts to extract this arragement to a **Message-Path** fie
 	* Uses the directory structure on disk, but does not use the filename of the source file.
 	
 	
-A mailbag also used an **Original-Filename** field to document the source file of each message. This field contains the relative path from the payload or data directory of the mailbag.
+A mailbag also uses an **Original-Filename** field to document the source file of each message. This field contains the relative path from the payload or data directory of the mailbag.
 
 ## Account-level files (pst)
 
