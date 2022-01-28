@@ -79,14 +79,14 @@ path/to/allfacstaff/bagit.txt
 path/to/allfacstaff/mailbag.csv
 ...
 path/to/allfacstaff/data/pst/account.pst
-path/to/allfacstaff/data/eml/Inbox/1.eml
-path/to/allfacstaff/data/eml/Inbox/2.eml
-path/to/allfacstaff/data/eml/Trash/3.eml
-path/to/allfacstaff/data/eml/Trash/4.eml
-path/to/allfacstaff/data/pdf/Inbox/1.pdf
-path/to/allfacstaff/data/pdf/Inbox/2.pdf
-path/to/allfacstaff/data/pdf/Trash/3.pdf
-path/to/allfacstaff/data/pdf/Trash/4.pdf
+path/to/allfacstaff/data/eml/Top of Outlook data file/Inbox/1.eml
+path/to/allfacstaff/data/eml/Top of Outlook data file/Inbox/2.eml
+path/to/allfacstaff/data/eml/Top of Outlook data file/Trash/3.eml
+path/to/allfacstaff/data/eml/Top of Outlook data file/Trash/4.eml
+path/to/allfacstaff/data/pdf/Top of Outlook data file/Inbox/1.pdf
+path/to/allfacstaff/data/pdf/Top of Outlook data file/Inbox/2.pdf
+path/to/allfacstaff/data/pdf/Top of Outlook data file/Trash/3.pdf
+path/to/allfacstaff/data/pdf/Top of Outlook data file/Trash/4.pdf
 path/to/otherFile.docx
 ```
 	
