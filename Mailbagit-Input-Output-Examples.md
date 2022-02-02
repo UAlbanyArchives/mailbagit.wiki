@@ -112,19 +112,19 @@ path/to/parentDirectory/otherFile.docx
 
 * message1
   * Original-Filename: faculty/Dave.pst
-  * Message-Path: faculty/Eric/Top of Outlook data file/Inbox
+  * Message-Path: faculty/Dave/Top of Outlook data file/Inbox
 * message2
   * Original-Filename: faculty/Dave.pst
-  * Message-Path: faculty/Eric/Top of Outlook data file/Inbox/Listservs
+  * Message-Path: faculty/Dave/Top of Outlook data file/Inbox/Listservs
 * message3
   * Original-Filename: faculty/Fatima.pst
-  * Message-Path: faculty/Eric/Top of Outlook data file/Inbox
+  * Message-Path: faculty/Fatima/Top of Outlook data file/Inbox
 * message4
   * Original-Filename: staff/Eric.pst
   * Message-Path: staff/Eric/Top of Outlook data file/Inbox
 * message5
   * Original-Filename: staff/save.pst
-  * Message-Path: staff/Eric/Top of Outlook data file/Save
+  * Message-Path: staff/save/Top of Outlook data file/Save
 
 **Output**
 
