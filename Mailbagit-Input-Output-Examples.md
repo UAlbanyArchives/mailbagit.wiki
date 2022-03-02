@@ -257,7 +257,6 @@ path/to/parentDirectory/faculty/data/pdf/Dave/inbox/2.pdf
 path/to/parentDirectory/faculty/data/pdf/Dave/trash/3.pdf
 path/to/parentDirectory/faculty/data/pdf/Fatima/inbox/4.pdf
 path/to/parentDirectory/faculty/data/pdf/Fatima/listservs/5.pdf
-path/to/parentDirectory/otherFile.docx
 ```
 
 ### Example 5
