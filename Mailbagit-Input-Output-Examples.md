@@ -30,14 +30,12 @@ A mailbag is not opinionated on if you are packaging a single or multiple email 
 
 A Mailbag uses three fields to maintain this information, **File-Path**, **Original-Filename**, and **Message-Path**. And additional **Message-Path-Escaped** is also used in the case that the Message-Path field is incompatible with the filesystem used during packaging.
 
-* File-Path
-	* The relative path of the any email source file within a mailbag used to parse the message during packaging. May be "." for current directory, or an empty string for email packaged from IMAP, etc.
-* Original-Filename
-	* The original filename of any source format for the message.
+* Original-File
+	* The relative path to any email source file within a mailbag.
 * Message-Path
 	* Any email folder structure read from PST directory structure or email headers like X-Folder or X-Gmail-Label.
-* Message-Path-Escaped
-	* The Message-Path field may not be filesystem-compatible. This field contains an escaped version of Message-Path used to organize derivatives files within a mailbag. If no text is present in this field, the Message-Path field was filesystem-compatible at the time of packaging.
+* Derivatives-Path
+	* The relative path within a mailbag used to write derivatives within a mailbag. This is a join of Original-File without the extension and Message-Path. Any characters that are invalid in the packaging filesystem need to be escaped here.
 
 ## Account-level files (pst)
 
@@ -58,21 +56,21 @@ _ignores all files without .pst extension (not case sensitive)_
 **Metadata Examples**
 
 * message1
-  * File-Path: `.`
-  * Original-Filename: `account.pst`
+  * Original-File: `account.pst`
   * Message-Path: `Top of Outlook data file/Inbox`
+  * Derivatives-Path: `account/Top of Outlook data file/Inbox`
 * message2
-  * File-Path: `.`
-  * Original-Filename: `account.pst`
+  * Original-File: `account.pst`
   * Message-Path: `Top of Outlook data file/Inbox`
+  * Derivatives-Path: `account/Top of Outlook data file/Inbox`
 * message3
-  * File-Path: `.`
-  * Original-Filename: `account.pst`
+  * Original-File: `account.pst`
   * Message-Path: `Top of Outlook data file/Trash`
+  * Derivatives-Path: `account/Top of Outlook data file/Inbox`
 * message4
-  * File-Path: `.`
-  * Original-Filename: `account.pst`
+  * Original-File: `account.pst`
   * Message-Path: `Top of Outlook data file/Trash`
+  * Derivatives-Path: `account/Top of Outlook data file/Inbox`
 	
 **Output**
 
@@ -92,8 +90,6 @@ path/to/allfacstaff/data/pdf/account/Top of Outlook data file/Trash/3.pdf
 path/to/allfacstaff/data/pdf/account/Top of Outlook data file/Trash/4.pdf
 path/to/otherFile.docx
 ```
-_In this case mailbagit could potentially ignore the filename for PSTs ("account") when building the Message-Path, but this can cause conflicts, as in Example 2._
-
 _mailbagit could potentially ignore "Top of Outlook data file," but it is unclear if this is consistent across all PST files. This top folder may also contain messages._
 	
 ### Example 2
@@ -114,20 +110,25 @@ path/to/parentDirectory/otherFile.docx
 **Metadata Examples**
 
 * message1
-  * Original-Filename: faculty/Dave.pst
-  * Message-Path: faculty/Dave/Top of Outlook data file/Inbox
+  * Original-File: faculty/Dave.pst
+  * Message-Path: Top of Outlook data file/Inbox
+  * Derivatives-Path: faculty/Dave/Top of Outlook data file/Inbox
 * message2
-  * Original-Filename: faculty/Dave.pst
-  * Message-Path: faculty/Dave/Top of Outlook data file/Inbox/Listservs
+  * Original-File: faculty/Dave.pst
+  * Message-Path: Top of Outlook data file/Inbox
+  * Derivatives-Path: faculty/Dave/Top of Outlook data file/Inbox
 * message3
-  * Original-Filename: faculty/Fatima.pst
-  * Message-Path: faculty/Fatima/Top of Outlook data file/Inbox
+  * Original-File: faculty/Fatima.pst
+  * Message-Path: Top of Outlook data file/Inbox
+  * Derivatives-Path: faculty/Fatima/Top of Outlook data file/Inbox
 * message4
-  * Original-Filename: staff/Eric.pst
-  * Message-Path: staff/Eric/Top of Outlook data file/Inbox
+  * Original-File: staff/Eric.pst
+  * Message-Path: Top of Outlook data file/Inbox
+  * Derivatives-Path: faculty/Eric/Top of Outlook data file/Inbox
 * message5
-  * Original-Filename: staff/save.pst
-  * Message-Path: staff/save/Top of Outlook data file/Save
+  * Original-File: staff/save.pst
+  * Message-Path: Top of Outlook data file/Save
+  * Derivatives-Path: faculty/Dave/Top of Outlook data file/Inbox
 
 **Output**
 
@@ -168,20 +169,27 @@ _ignores all files without .mbox extension (not case sensitive)_
 **Metadata Examples**
 
 * message1
-  * Original-Filename: Inbox.mbox
+  * Original-File: Inbox.mbox
   * Message-Path: Inbox
+  * Derivatives-Path: Inbox/Inbox
 * message2
-  * Original-Filename: Inbox.mbox
+  * Original-File: Inbox.mbox
   * Message-Path: Inbox
+  * Derivatives-Path: Inbox/Inbox
 * message3
-  * Original-Filename: Inbox/Listservs.mbox
+  * Original-File: Inbox/Listservs.mbox
   * Message-Path: Inbox/Listservs
+  * Derivatives-Path: Inbox/Inbox
 * message4
-  * Original-Filename: Inbox/Listservs.mbox
+  * Original-File: Inbox/Listservs.mbox
   * Message-Path: Inbox/Listservs
+  * Derivatives-Path: Inbox/Listservs/Inbox/Listservs
 * message5
-  * Original-Filename: Trash.mbox
+  * Original-File: Trash.mbox
   * Message-Path: Trash
+  * Derivatives-Path: Trash/Trash
+
+_in this case, the Message-Path was extracted from the X-Folder header and is duplicative of the MBOX as arranged on disk_
 
 **Output**
 
@@ -190,22 +198,21 @@ path/to/parentDirectory/account_export/bagit.txt
 path/to/parentDirectory/account_export/bagit.txt
 path/to/parentDirectory/account_export/mailbag.csv
 ...
-path/to/parentDirectory/account_export/data/mbox/Inbox.mbox
-path/to/parentDirectory/account_export/data/mbox/Inbox/Listservs.mbox
-path/to/parentDirectory/account_export/data/mbox/Trash.mbox
-path/to/parentDirectory/account_export/data/eml/Inbox/1.eml
-path/to/parentDirectory/account_export/data/eml/Inbox/2.eml
-path/to/parentDirectory/account_export/data/eml/Inbox/Listservs/3.eml
-path/to/parentDirectory/account_export/data/eml/Inbox/Listservs/4.eml
-path/to/parentDirectory/account_export/data/eml/Trash/5.eml
-path/to/parentDirectory/account_export/data/pdf/Inbox/1.pdf
-path/to/parentDirectory/account_export/data/pdf/Inbox/2.pdf
-path/to/parentDirectory/account_export/data/pdf/Inbox/Listservs/3.pdf
-path/to/parentDirectory/account_export/data/pdf/Inbox/Listservs/4.pdf
-path/to/parentDirectory/account_export/data/pdf/Trash/5.pdf
+path/to/parentDirectory/account_export/data/mbox/Inbox/Inbox.mbox
+path/to/parentDirectory/account_export/data/mbox/Inbox/Listservs/Inbox/Listservs.mbox
+path/to/parentDirectory/account_export/data/mbox/Trash/Trash.mbox
+path/to/parentDirectory/account_export/data/eml/Inbox/Inbox/1.eml
+path/to/parentDirectory/account_export/data/eml/Inbox/Inbox/2.eml
+path/to/parentDirectory/account_export/data/eml/Inbox/Listservs/Inbox/Listservs/3.eml
+path/to/parentDirectory/account_export/data/eml/Inbox/Listservs/Inbox/Listservs/4.eml
+path/to/parentDirectory/account_export/data/eml/Trash/Trash/5.eml
+path/to/parentDirectory/account_export/data/pdf/Inbox/Inbox/1.pdf
+path/to/parentDirectory/account_export/data/pdf/Inbox/Inbox/2.pdf
+path/to/parentDirectory/account_export/data/pdf/Inbox/Listservs/Inbox/Listservs/3.pdf
+path/to/parentDirectory/account_export/data/pdf/Inbox/Listservs/Inbox/Listservs/4.pdf
+path/to/parentDirectory/account_export/data/pdf/Trash/Trash/5.pdf
 path/to/parentDirectory/otherFile.docx
 ```
-
 
 ### Example 4
 
@@ -224,20 +231,25 @@ path/to/parentDirectory/Fatima/listservs.mbox
 **Metadata Examples**
 
 * message1
-  * Original-Filename: Dave/inbox.mbox
-  * Message-Path: Dave/inbox
+  * Original-File: Dave/inbox.mbox
+  * Message-Path: Inbox
+  * Derivatives-Path: Dave/inbox/Inbox
 * message2
-  * Original-Filename: Dave/inbox.mbox
-  * Message-Path: Dave/inbox
+  * Original-File: Dave/inbox.mbox
+  * Message-Path: Inbox
+  * Derivatives-Path: Dave/inbox/Inbox
 * message3
-  * Original-Filename: Dave/trash.mbox
-  * Message-Path: Dave/trash
+  * Original-File: Dave/trash.mbox
+  * Message-Path: Trash
+  * Derivatives-Path: Dave/trash/Trash
 * message4
-  * Original-Filename: Fatima/inbox.mbox
-  * Message-Path: Fatima/inbox
+  * Original-File: Fatima/inbox.mbox
+  * Message-Path: Inbox
+  * Derivatives-Path: Fatima/inbox/Inbox
 * message5
-  * Original-Filename: Fatima/listservs.mbox
-  * Message-Path: Fatima/listservs
+  * Original-File: Fatima/listservs.mbox
+  * Message-Path: Inbox/Listservs
+  * Derivatives-Path: Fatima/listservs/Inbox/Listservs
 
 **Output**
 
@@ -250,16 +262,16 @@ path/to/parentDirectory/faculty/data/mbox/Dave/inbox.mbox
 path/to/parentDirectory/faculty/data/mbox/Dave/trash.mbox
 path/to/parentDirectory/faculty/data/mbox/Fatima/inbox.mbox
 path/to/parentDirectory/faculty/data/mbox/Fatima/listservs.mbox
-path/to/parentDirectory/faculty/data/eml/Dave/inbox/1.eml
-path/to/parentDirectory/faculty/data/eml/Dave/inbox/2.eml
-path/to/parentDirectory/faculty/data/eml/Dave/trash/3.eml
-path/to/parentDirectory/faculty/data/eml/Fatima/inbox/4.eml
-path/to/parentDirectory/faculty/data/eml/Fatima/listservs/5.eml
-path/to/parentDirectory/faculty/data/pdf/Dave/inbox/1.pdf
-path/to/parentDirectory/faculty/data/pdf/Dave/inbox/2.pdf
-path/to/parentDirectory/faculty/data/pdf/Dave/trash/3.pdf
-path/to/parentDirectory/faculty/data/pdf/Fatima/inbox/4.pdf
-path/to/parentDirectory/faculty/data/pdf/Fatima/listservs/5.pdf
+path/to/parentDirectory/faculty/data/eml/Dave/inbox/Inbox/1.eml
+path/to/parentDirectory/faculty/data/eml/Dave/inbox/Inbox/2.eml
+path/to/parentDirectory/faculty/data/eml/Dave/trash/Inbox/3.eml
+path/to/parentDirectory/faculty/data/eml/Fatima/inbox/Inbox/4.eml
+path/to/parentDirectory/faculty/data/eml/Fatima/listservs/Inbox/Listservs/5.eml
+path/to/parentDirectory/faculty/data/pdf/Dave/inbox/Inbox/1.pdf
+path/to/parentDirectory/faculty/data/pdf/Dave/inbox/Inbox/2.pdf
+path/to/parentDirectory/faculty/data/pdf/Dave/trash/Inbox/3.pdf
+path/to/parentDirectory/faculty/data/pdf/Fatima/inbox/Inbox/4.pdf
+path/to/parentDirectory/faculty/data/pdf/Fatima/listservs/Inbox/Listservs/5.pdf
 ```
 
 ### Example 5
@@ -280,16 +292,20 @@ _ignores all files without .mbox extension (not case sensitive)_
 
 * message1
   * Original-Filename: All mail Including Spam and Trash.mbox
-  * Message-Path: All mail Including Spam and Trash
+  * Message-Path: Inbox
+  * Derivatives-Path: All mail Including Spam and Trash/Inbox
 * message2
   * Original-Filename: All mail Including Spam and Trash.mbox
-  * Message-Path: All mail Including Spam and Trash
+  * Message-Path: Inbox
+  * Derivatives-Path: All mail Including Spam and Trash/Inbox
 * message3
   * Original-Filename: All mail Including Spam and Trash.mbox
-  * Message-Path: All mail Including Spam and Trash
+  * Message-Path: Inbox
+  * Derivatives-Path: All mail Including Spam and Trash/Inbox
 * message4
   * Original-Filename: All mail Including Spam and Trash.mbox
-  * Message-Path: All mail Including Spam and Trash
+  * Message-Path: Trash
+  * Derivatives-Path: All mail Including Spam and Trash/Trash
 	
 **Output**
 
