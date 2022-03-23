@@ -359,7 +359,7 @@ _ignores all files without .msg extension (not case sensitive) and directories t
 * message2
   * Original-File: Inbox/message2.msg
   * Message-Path: 
-  * Derivatives-Path: Inbox/2.eml
+  * Derivatives-Path: Inbox
 * message3
   * Original-File: Inbox/Listservs/message1.msg
   * Message-Path: 
@@ -381,6 +381,7 @@ _ignores all files without .msg extension (not case sensitive) and directories t
   * Message-Path: 
   * Derivatives-Path: Trash
 	
+_msg files seem to rarely contain arrangement information in headers._
 	
 **Output**
 
@@ -419,3 +420,79 @@ parentDirectory/allfacstaff/data/pdf/Trash/7.pdf
 ```
 
 _Right now, the option is to include these files in the mailbag. This could be an issue if a uses tries to package a directory of, say, emls and another email format. In these cases the other formats will be included in the mailbag, but won't be documented in `mailbag.csv` or used to create any derivative files._
+
+
+### Example 7
+
+**Command**
+
+`mailbagit path/to/parentDirectory -m allfacstaff -i eml -d pdf`
+
+**Input**
+```
+path/to/parentDirectory/message1.eml
+path/to/parentDirectory/message2.eml
+path/to/parentDirectory/message3.eml
+path/to/parentDirectory/message4.eml
+path/to/parentDirectory/message5.eml
+path/to/parentDirectory/message6.eml
+path/to/parentDirectory/message7.eml
+path/to/parentDirectory/otherFile.docx
+```
+
+_ignores all files without .eml extension (not case sensitive) and directories that do not contain .eml files_
+
+**Metadata Examples**
+
+* message1
+  * Original-File: message1.eml
+  * Message-Path: Inbox
+  * Derivatives-Path: Inbox
+* message2
+  * Original-File: message2.eml
+  * Message-Path: Inbox
+  * Derivatives-Path: Inbox
+* message3
+  * Original-File: message3.eml
+  * Message-Path: Inbox/Listservs
+  * Derivatives-Path: Inbox/Listservs
+* message4
+  * Original-File: message4.eml
+  * Message-Path: Inbox/Listservs
+  * Derivatives-Path: Inbox/Listservs
+* message5
+  * Original-File: message5.eml
+  * Message-Path: Inbox/Listservs/Code4Lib
+  * Derivatives-Path: Inbox/Listservs/Code4Lib
+* message6
+  * Original-File: message6.eml
+  * Message-Path: Inbox/Listservs/Code4Lib
+  * Derivatives-Path: Inbox/Listservs/Code4Lib
+* message7
+  * Original-File: message7.eml
+  * Message-Path: Trash
+  * Derivatives-Path: Trash
+	
+_In this example, the Message-Path was read using the X-Folder header in each EML file._
+	
+**Output**
+
+```
+parentDirectory/allfacstaff/bagit.txt
+parentDirectory/allfacstaff/mailbag.csv
+...
+parentDirectory/allfacstaff/data/eml/message1.eml
+parentDirectory/allfacstaff/data/eml/message2.eml
+parentDirectory/allfacstaff/data/eml/message3.eml
+parentDirectory/allfacstaff/data/eml/message4.eml
+parentDirectory/allfacstaff/data/eml/message5.eml
+parentDirectory/allfacstaff/data/eml/message6.eml
+parentDirectory/allfacstaff/data/eml/message7.eml
+parentDirectory/allfacstaff/data/pdf/Inbox/1.pdf
+parentDirectory/allfacstaff/data/pdf/Inbox/2.pdf
+parentDirectory/allfacstaff/data/pdf/Inbox/Listservs/3.pdf
+parentDirectory/allfacstaff/data/pdf/Inbox/Listservs/4.pdf
+parentDirectory/allfacstaff/data/pdf/Inbox/Listservs/Code4Lib/5.pdf
+parentDirectory/allfacstaff/data/pdf/Inbox/Listservs/Code4Lib/6.pdf
+parentDirectory/allfacstaff/data/pdf/Trash/7.pdf
+```
