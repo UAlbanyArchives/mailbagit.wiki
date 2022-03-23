@@ -26,19 +26,18 @@ mailbagit path/to/mail.mbox path/to/more.mbox -m account -i mbox -d eml
 
 ## Message-Path and Original-Filename
 
-A mailbag is not opinionated on if you are packaging a single or multiple email accounts, but it does try to use the input's directory structure and filenames to extract the folder structure for each message. This may be problematic, as the the arrangement of a directory of email data may or may not define the intellectual arrangement of the email.
+A mailbag is not opinionated on if you are packaging a single or multiple email accounts, but it does try to maintain the arrangement structure of email present in either the input's directory structure and/or filenames, X-Folder, X-Gmail-Labels, or other header fields, or included within a PST file. This may be problematic, as the the arrangement of a directory of email data may or may not define the intellectual arrangement of the email. A Mailbag merely maintains this information in `mailbag.csv` fields and a human must infer any arrangement based on context.
 
-The Mailbagit tool attempts to extract this arrangement to a **Message-Path** field. This field is used to the arrangement of derivative formats within the packaged mailbag. The rules for how the **Message-Path** field is extracted are dependent on the type of input file:
+A Mailbag uses three fields to maintain this information, **File-Path**, **Original-Filename**, and **Message-Path**. And additional **Message-Path-Escaped** is also used in the case that the Message-Path field is incompatible with the filesystem used during packaging.
 
-* Account-level files (pst)
-	* Uses the directory structure on disk, the filename of each .pst file, and the email account folder structure from within the PST.
-* Folder-level files (mbox)
-	* Uses the directory structure on disk as well as the filename of each .mbox file.
-* Message-level files (eml, msg)
-	* Uses the directory structure on disk, but does not use the filename of the source file.
-	
-	
-A mailbag also uses an **Original-Filename** field to document the source file of each message. This field contains the relative path from the payload or data directory of the mailbag.
+* File-Path
+	* The relative path of the any email source file within a mailbag used to parse the message during packaging. May be "." for current directory, or an empty string for email packaged from IMAP, etc.
+* Original-Filename
+	* The original filename of any source format for the message.
+* Message-Path
+	* Any email folder structure read from PST directory structure or email headers like X-Folder or X-Gmail-Label.
+* Message-Path-Escaped
+	* The Message-Path field may not be filesystem-compatible. This field contains an escaped version of Message-Path used to organize derivatives files within a mailbag. If no text is present in this field, the Message-Path field was filesystem-compatible at the time of packaging.
 
 ## Account-level files (pst)
 
@@ -59,17 +58,21 @@ _ignores all files without .pst extension (not case sensitive)_
 **Metadata Examples**
 
 * message1
+  * File-Path: `.`
   * Original-Filename: `account.pst`
-  * Message-Path: `account/Top of Outlook data file/Inbox`
+  * Message-Path: `Top of Outlook data file/Inbox`
 * message2
+  * File-Path: `.`
   * Original-Filename: `account.pst`
-  * Message-Path: `account/Top of Outlook data file/Inbox`
+  * Message-Path: `Top of Outlook data file/Inbox`
 * message3
+  * File-Path: `.`
   * Original-Filename: `account.pst`
-  * Message-Path: `account/Top of Outlook data file/Trash`
+  * Message-Path: `Top of Outlook data file/Trash`
 * message4
+  * File-Path: `.`
   * Original-Filename: `account.pst`
-  * Message-Path: `account/Top of Outlook data file/Trash`
+  * Message-Path: `Top of Outlook data file/Trash`
 	
 **Output**
 
