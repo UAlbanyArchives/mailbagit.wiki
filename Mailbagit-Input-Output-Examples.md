@@ -65,12 +65,12 @@ _ignores all files without .pst extension (not case sensitive)_
   * Derivatives-Path: `account/Top of Outlook data file/Inbox`
 * message3
   * Original-File: `account.pst`
-  * Message-Path: `Top of Outlook data file/Trash`
-  * Derivatives-Path: `account/Top of Outlook data file/Inbox`
+  * Message-Path: `Top of Outlook data file/*Important*`
+  * Derivatives-Path: `account/Top of Outlook data file/%2AImportant%2A`
 * message4
   * Original-File: `account.pst`
   * Message-Path: `Top of Outlook data file/Trash`
-  * Derivatives-Path: `account/Top of Outlook data file/Inbox`
+  * Derivatives-Path: `account/Top of Outlook data file/Trash`
 	
 **Output**
 
@@ -82,11 +82,11 @@ path/to/allfacstaff/mailbag.csv
 path/to/allfacstaff/data/pst/account.pst
 path/to/allfacstaff/data/eml/account/Top of Outlook data file/Inbox/1.eml
 path/to/allfacstaff/data/eml/account/Top of Outlook data file/Inbox/2.eml
-path/to/allfacstaff/data/eml/account/Top of Outlook data file/Trash/3.eml
+path/to/allfacstaff/data/eml/account/Top of Outlook data file/%2AImportant%2A/3.eml
 path/to/allfacstaff/data/eml/account/Top of Outlook data file/Trash/4.eml
 path/to/allfacstaff/data/pdf/account/Top of Outlook data file/Inbox/1.pdf
 path/to/allfacstaff/data/pdf/account/Top of Outlook data file/Inbox/2.pdf
-path/to/allfacstaff/data/pdf/account/Top of Outlook data file/Trash/3.pdf
+path/to/allfacstaff/data/pdf/account/Top of Outlook data file/%2AImportant%2A/3.pdf
 path/to/allfacstaff/data/pdf/account/Top of Outlook data file/Trash/4.pdf
 path/to/otherFile.docx
 ```
