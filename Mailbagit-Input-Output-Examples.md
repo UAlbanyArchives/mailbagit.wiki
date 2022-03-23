@@ -291,19 +291,19 @@ _ignores all files without .mbox extension (not case sensitive)_
 **Metadata Examples**
 
 * message1
-  * Original-Filename: All mail Including Spam and Trash.mbox
+  * Original-File: All mail Including Spam and Trash.mbox
   * Message-Path: Inbox
   * Derivatives-Path: All mail Including Spam and Trash/Inbox
 * message2
-  * Original-Filename: All mail Including Spam and Trash.mbox
+  * Original-File: All mail Including Spam and Trash.mbox
   * Message-Path: Inbox
   * Derivatives-Path: All mail Including Spam and Trash/Inbox
 * message3
-  * Original-Filename: All mail Including Spam and Trash.mbox
+  * Original-File: All mail Including Spam and Trash.mbox
   * Message-Path: Inbox
   * Derivatives-Path: All mail Including Spam and Trash/Inbox
 * message4
-  * Original-Filename: All mail Including Spam and Trash.mbox
+  * Original-File: All mail Including Spam and Trash.mbox
   * Message-Path: Trash
   * Derivatives-Path: All mail Including Spam and Trash/Trash
 	
@@ -325,7 +325,7 @@ path/to/account/data/pdf/All mail Including Spam and Trash/3.pdf
 path/to/account/data/pdf/All mail Including Spam and Trash/4.pdf
 ```
 
-_This case is a Gmail export example. Here the .mbox is a flat file even though it contains multiple folders. The folder of a message is only documented by using a custom Gmail-specific `X-Gmail-Labels` header. It's probably possible to have a separate Gmail-Mbox parser that uses this header instead of the filename, but the boundaries of this are unclear. Non-Gmail MBOXs may also have filenames that do not describe any arrangement._
+_This case is a Gmail export example. Here the .mbox is a flat file even though it contains multiple folders. The folder of a message is only documented by using a custom Gmail-specific `X-Gmail-Labels` header._
 
 
 ## Message-level files (eml, msg)
@@ -334,45 +334,52 @@ _This case is a Gmail export example. Here the .mbox is a flat file even though 
 
 **Command**
 
-`mailbagit path/to/parentDirectory -m allfacstaff -i eml -d pdf`
+`mailbagit path/to/parentDirectory -m allfacstaff -i msg -d pdf`
 
 **Input**
 ```
-path/to/parentDirectory/Inbox/message1.eml
-path/to/parentDirectory/Inbox/message2.eml
-path/to/parentDirectory/Inbox/Listservs/message1.eml
-path/to/parentDirectory/Inbox/Listservs/message2.eml
-path/to/parentDirectory/Inbox/Listservs/Code4Lib/message1.eml
-path/to/parentDirectory/Inbox/Listservs/Code4Lib/message2.eml
-path/to/parentDirectory/Trash/spam.eml
+path/to/parentDirectory/Inbox/message1.msg
+path/to/parentDirectory/Inbox/message2.msg
+path/to/parentDirectory/Inbox/Listservs/message1.msg
+path/to/parentDirectory/Inbox/Listservs/message2.msg
+path/to/parentDirectory/Inbox/Listservs/Code4Lib/message1.msg
+path/to/parentDirectory/Inbox/Listservs/Code4Lib/message2.msg
+path/to/parentDirectory/Trash/spam.msg
 path/to/parentDirectory/otherFile.docx
 ```
 
-_ignores all files without .eml extension (not case sensitive) and directories that do not contain .eml files_
+_ignores all files without .msg extension (not case sensitive) and directories that do not contain .msg files_
 
 **Metadata Examples**
 
 * message1
-  * Original-Filename: message1.eml
-  * Message-Path: Inbox
+  * Original-File: Inbox/message1.msg
+  * Message-Path: 
+  * Derivatives-Path: Inbox
 * message2
-  * Original-Filename: message2.eml
-  * Message-Path: Inbox
+  * Original-File: Inbox/message2.msg
+  * Message-Path: 
+  * Derivatives-Path: Inbox/2.eml
 * message3
-  * Original-Filename: message1.eml
-  * Message-Path: Inbox/Listservs
+  * Original-File: Inbox/Listservs/message1.msg
+  * Message-Path: 
+  * Derivatives-Path: Inbox/Listservs
 * message4
-  * Original-Filename: message2.eml
-  * Message-Path: Inbox/Listservs
+  * Original-File: Inbox/Listservs/message2.msg
+  * Message-Path: 
+  * Derivatives-Path: Inbox/Listservs
 * message5
-  * Original-Filename: message1.eml
-  * Message-Path: Inbox/Listservs/Code4Lib
+  * Original-File: Inbox/Listservs/Code4Lib/message1.msg
+  * Message-Path: 
+  * Derivatives-Path: Inbox/Listservs/Code4Lib
 * message6
-  * Original-Filename: message2.eml
-  * Message-Path: Inbox/Listservs/Code4Lib
+  * Original-File: Inbox/Listservs/Code4Lib/message2.msg
+  * Message-Path: 
+  * Derivatives-Path: Inbox/Listservs/Code4Lib
 * message7
-  * Original-Filename: spam.eml
-  * Message-Path: Trash
+  * Original-File: Trash/spam.msg
+  * Message-Path: 
+  * Derivatives-Path: Trash
 	
 	
 **Output**
@@ -381,34 +388,34 @@ _ignores all files without .eml extension (not case sensitive) and directories t
 parentDirectory/allfacstaff/bagit.txt
 parentDirectory/allfacstaff/mailbag.csv
 ...
-parentDirectory/allfacstaff/data/eml/Inbox/message1.eml
-parentDirectory/allfacstaff/data/eml/Inbox/message2.eml
-parentDirectory/allfacstaff/data/eml/Inbox/Listservs/message1.eml
-parentDirectory/allfacstaff/data/eml/Inbox/Listservs/message2.eml
-parentDirectory/allfacstaff/data/eml/Inbox/Listservs/Code4Lib/message1.eml
-parentDirectory/allfacstaff/data/eml/Inbox/Listservs/Code4Lib/message2.eml
-parentDirectory/allfacstaff/data/eml/Trash/spam.eml
-parentDirectory/allfacstaff/data/pdf/Inbox/message1.pdf
-parentDirectory/allfacstaff/data/pdf/Inbox/message2.pdf
-parentDirectory/allfacstaff/data/pdf/Inbox/Listservs/message1.pdf
-parentDirectory/allfacstaff/data/pdf/Inbox/Listservs/message2.pdf
-parentDirectory/allfacstaff/data/pdf/Inbox/Listservs/Code4Lib/message1.pdf
-parentDirectory/allfacstaff/data/pdf/Inbox/Listservs/Code4Lib/message2.pdf
-parentDirectory/allfacstaff/data/pdf/Trash/spam.pdf
+parentDirectory/allfacstaff/data/msg/Inbox/message1.msg
+parentDirectory/allfacstaff/data/msg/Inbox/message2.msg
+parentDirectory/allfacstaff/data/msg/Inbox/Listservs/message1.msg
+parentDirectory/allfacstaff/data/msg/Inbox/Listservs/message2.msg
+parentDirectory/allfacstaff/data/msg/Inbox/Listservs/Code4Lib/message1.msg
+parentDirectory/allfacstaff/data/msg/Inbox/Listservs/Code4Lib/message2.msg
+parentDirectory/allfacstaff/data/msg/Trash/spam.eml
+parentDirectory/allfacstaff/data/pdf/Inbox/1.pdf
+parentDirectory/allfacstaff/data/pdf/Inbox/2.pdf
+parentDirectory/allfacstaff/data/pdf/Inbox/Listservs/3.pdf
+parentDirectory/allfacstaff/data/pdf/Inbox/Listservs/4.pdf
+parentDirectory/allfacstaff/data/pdf/Inbox/Listservs/Code4Lib/5.pdf
+parentDirectory/allfacstaff/data/pdf/Inbox/Listservs/Code4Lib/6.pdf
+parentDirectory/allfacstaff/data/pdf/Trash/7.pdf
 ```
 	
 	
-**Problem: What to do if a directory contains both .eml and other files?**
+**Problem: What to do if a directory contains both .msg and other files?**
 
 ```
-    path/to/parentDirectory/Inbox/message1.eml
-    path/to/parentDirectory/Inbox/message2.eml
+    path/to/parentDirectory/Inbox/message1.msg 
+    path/to/parentDirectory/Inbox/message2.msg 
 --> path/to/parentDirectory/Inbox/otherFile.docx
-    path/to/parentDirectory/Inbox/Listservs/message1.eml
-    path/to/parentDirectory/Inbox/Listservs/message2.eml
-    path/to/parentDirectory/Inbox/Listservs/Code4Lib/message1.eml
-    path/to/parentDirectory/Inbox/Listservs/Code4Lib/message2.eml
-    path/to/parentDirectory/Trash/spam.eml
+    path/to/parentDirectory/Inbox/Listservs/message1.msg 
+    path/to/parentDirectory/Inbox/Listservs/message2.msg 
+    path/to/parentDirectory/Inbox/Listservs/Code4Lib/message1.msg 
+    path/to/parentDirectory/Inbox/Listservs/Code4Lib/message2.msg 
+    path/to/parentDirectory/Trash/spam.msg 
 ```
 
 _Right now, the option is to include these files in the mailbag. This could be an issue if a uses tries to package a directory of, say, emls and another email format. In these cases the other formats will be included in the mailbag, but won't be documented in `mailbag.csv` or used to create any derivative files._
