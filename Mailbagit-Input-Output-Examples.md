@@ -24,7 +24,7 @@ mailbagit path/to/mail.mbox path/to/more.mbox -m account -i mbox -d eml
 >  2022-01-27 13:39.05 [error    ] Multiple input paths provided. Mailbagit only supports single input paths. You may want to try providing a directory of email or running the command multiple times to create multiple mailbags.
 ```
 
-## Message-Path and Original-Filename
+## Original-File, Message-Path, and Derivatives-Path
 
 A mailbag is not opinionated on if you are packaging a single or multiple email accounts, but it does try to maintain the arrangement structure of email present in either the input's directory structure and/or filenames, X-Folder, X-Gmail-Labels, or other header fields, or included within a PST file. This may be problematic, as the the arrangement of a directory of email data may or may not define the intellectual arrangement of the email. A Mailbag merely maintains this information in `mailbag.csv` fields and a human must infer any arrangement based on context.
 
